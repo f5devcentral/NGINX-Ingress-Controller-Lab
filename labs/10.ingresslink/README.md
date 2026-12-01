@@ -383,8 +383,7 @@ kubectl apply -f 5.ingresslink.yaml
 
 The F5 BIG-IP system should show the LTM Virtual Server correctly configured in the `k8s` user partition
 
-![BIG-IP](https://raw.githubusercontent.com/f5devcentral/NGINX-Ingress-Controller-Lab/refs/heads/main/labs/10.ingresslink/bigip.png)
-
+![BIG-IP](bigip.png)
 
 ## Application access test
 
