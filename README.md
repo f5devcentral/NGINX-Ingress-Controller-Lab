@@ -34,6 +34,7 @@ Prerequisites to use this repository are:
 | [Lab 7](labs/7.waf) - F5 WAF for NGINX | ✅ | ❌ | ❌ |
 | [Lab 8](labs/8.waf-precompiled) - F5 WAF for NGINX using precompiled policies | ❌ | ✅ | ❌ |
 | [Lab 9](labs/9.waf-plm) - F5 WAF for NGINX using Policy Lifecycle Manager | ❌ | ❌ | ✅ |
+| [Lab 10](labs/10.ingresslink) - Integration with F5 BIG-IP as an external load balancer | ❌ | ❌ | ✅ |
 
 ## Removal
 
