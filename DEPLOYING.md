@@ -42,22 +42,22 @@ curl -s https://private-registry.nginx.com/v2/nginx-ic-nap/nginx-plus-ingress/ta
 
 Note: `<nginx-one-eval.key>` and `<nginx-one-eval.key>` are the path and filename of your `nginx-one-eval.crt` and `nginx-one-eval.crt` files respectively
 
-Pick the latest version (`5.8.0` at the time of writing)
+Pick the latest version (`5.8.2` at the time of writing)
 
 6. Apply NGINX Ingress Controller custom resources (make sure the URI below references the latest available `5.x` NGINX Ingress Controller version)
 
 ```code
-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds.yaml
-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds-nap-waf.yaml
+kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
+kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds-nap-waf.yaml
 ```
 
 7. Install NGINX Ingress Controller with F5 WAF for NGINX through its Helm chart (set `nginx.image.tag` to the latest `5.x` available NGINX Ingress Controller version)
 
 ```code
 helm install nic oci://ghcr.io/nginx/charts/nginx-ingress \
-  --version 2.9.0 \
+  --version 2.9.2 \
   --set controller.image.repository=private-registry.nginx.com/nginx-ic-nap/nginx-plus-ingress \
-  --set controller.image.tag=5.8.0 \
+  --set controller.image.tag=5.8.2 \
   --set controller.nginxplus=true \
   --set controller.appprotect.enable=true \
   --set controller.serviceAccount.imagePullSecretName=regcred \
@@ -87,16 +87,16 @@ kubectl logs -l app.kubernetes.io/instance=nic -n nginx-ingress -c nginx-ingress
 
 Output should be similar to
 ```code
-New ALL level: TS_NOTICE
-New ALL level: TS_CRIT
-New ALL level: TS_ERR
-New ALL file num: 2
-2026/11/19 08:48:51 [notice] 20#20: exiting
-2026/11/19 08:48:51 [notice] 20#20: APP_PROTECT { "event": "waf_disconnected", "enforcer_thread_id": 0, "worker_pid": 20, "mode": "operational", "mode_changed": false}
-2026/11/19 08:48:51 [notice] 20#20: exit
-2026/11/19 08:48:51 [notice] 17#17: signal 17 (SIGCHLD) received from 20
-2026/11/19 08:48:51 [notice] 17#17: worker process 20 exited with code 0
-2026/11/19 08:48:51 [notice] 17#17: signal 29 (SIGIO) received
+2026/12/10 10:00:53 [notice] 21#21: exit
+2026/12/10 10:00:53 [notice] 19#19: exit
+2026/12/10 10:00:53 [notice] 16#16: signal 17 (SIGCHLD) received from 19
+2026/12/10 10:00:53 [notice] 16#16: worker process 19 exited with code 0
+2026/12/10 10:00:53 [notice] 16#16: worker process 21 exited with code 0
+2026/12/10 10:00:53 [notice] 16#16: signal 29 (SIGIO) received
+I20261210 10:00:53.910876   1 main.go:117] Event(v1.ObjectReference{Kind:"Pod", Namespace:"nginx-ingress", Name:"nic-nginx-ingress-controller-84758fdb8-8dwkv", UID:"195f78a0-09ee-446c-a56c-05a751d965c4", APIVersion:"v1", ResourceVersion:"248388849", FieldPath:""}): type: 'Normal' reason: 'SecretUpdated' the special Secret nginx-ingress/license-token was updated
+I20261210 10:00:53.910907   1 main.go:117] Event(v1.ObjectReference{Kind:"ConfigMap", Namespace:"nginx-ingress", Name:"nic-nginx-ingress", UID:"6e4f396e-71bb-4576-9858-39897e37b7cb", APIVersion:"v1", ResourceVersion:"248388812", FieldPath:""}): type: 'Normal' reason: 'Updated' ConfigMap nginx-ingress/nic-nginx-ingress updated without error
+I20261210 10:00:53.910914   1 main.go:117] Event(v1.ObjectReference{Kind:"ConfigMap", Namespace:"nginx-ingress", Name:"nic-nginx-ingress-mgmt", UID:"0ba95aa6-a991-4029-aede-391061fe2773", APIVersion:"v1", ResourceVersion:"248388810", FieldPath:""}): type: 'Normal' reason: 'Updated' MGMT ConfigMap nginx-ingress/nic-nginx-ingress-mgmt updated without error
+I20261210 10:00:53.910919   1 main.go:117] Event(v1.ObjectReference{Kind:"Ingress", Namespace:"nginx-dapi", Name:"nginx-dapi", UID:"a898aa8f-62a5-483b-899a-4accbf52a009", APIVersion:"networking.k8s.io/v1", ResourceVersion:"248388451", FieldPath:""}): type: 'Normal' reason: 'AddedOrUpdated' Configuration for nginx-dapi/nginx-dapi was added or updated
 ```
 
 10. Check Kubernetes service status
@@ -142,6 +142,6 @@ kubectl delete namespace nginx-ingress
 3. Delete custom resources
 
 ```code
-kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds.yaml
-kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds-nap-waf.yaml
+kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
+kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds-nap-waf.yaml
 ```

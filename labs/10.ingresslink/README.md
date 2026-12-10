@@ -257,7 +257,7 @@ kubectl create secret generic license-token --from-file=license.jwt=<nginx-one-e
 
 Apply NGINX Ingress Controller custom resources (make sure the URI below references the latest available `5.x` NGINX Ingress Controller version)
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deploy/crds.yaml
+kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
 ```
 
 Add the official NGINX Helm repository
@@ -269,10 +269,10 @@ helm repo update
 Install NGINX Ingress Controller
 ```bash
 helm install nic nginx-stable/nginx-ingress \
-  --version 2.9.1 \
+  --version 2.9.2 \
   --skip-crds \
   --set controller.image.repository="private-registry.nginx.com/nginx-ic/nginx-plus-ingress" \
-  --set controller.image.tag="5.8.1" \
+  --set controller.image.tag="5.8.2" \
   --set controller.nginxplus=true \
   --set controller.service.type=NodePort \
   --set-string controller.config.entries.proxy-protocol="True" \
@@ -430,7 +430,7 @@ kubectl delete -f 2.cafe-secret.yaml
 kubectl delete -f 1.cafe.yaml
 
 helm uninstall nic -n nginx-ingress
-kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.1/deploy/crds.yaml
+kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
 kubectl delete ns nginx-ingress
 
 helm uninstall f5-cis -n kube-system

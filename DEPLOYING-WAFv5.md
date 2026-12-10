@@ -42,12 +42,12 @@ curl -s https://private-registry.nginx.com/v2/nginx-ic-nap-v5/nginx-plus-ingress
 
 Note: `<nginx-one-eval.key>` and `<nginx-one-eval.key>` are the path and filename of your `nginx-one-eval.crt` and `nginx-one-eval.crt` files respectively
 
-Pick the latest version (`5.8.0` at the time of writing)
+Pick the latest version (`5.8.2` at the time of writing)
 
 6. Apply NGINX Ingress Controller custom resources (make sure the URI below references the latest available `5.x` NGINX Ingress Controller version)
 ```code
-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds.yaml
-kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds-nap-waf.yaml
+kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
+kubectl apply -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds-nap-waf.yaml
 ```
 
 7. Create the PVCs to store compiled WAF policy bundles and logging profiles
@@ -59,9 +59,9 @@ kubectl apply -f ./deployment/pvcs.yaml
 
 ```code
 helm install nic oci://ghcr.io/nginx/charts/nginx-ingress \
-  --version 2.9.0 \
+  --version 2.9.2 \
   --set controller.image.repository=private-registry.nginx.com/nginx-ic-nap-v5/nginx-plus-ingress \
-  --set controller.image.tag=5.8.0 \
+  --set controller.image.tag=5.8.2 \
   --set controller.nginxplus=true \
   --set controller.appprotect.enable=true \
   --set controller.appprotect.v5=true \
@@ -96,16 +96,16 @@ kubectl logs -l app.kubernetes.io/instance=nic -n nginx-ingress -c nginx-ingress
 Output should be similar to the following
 
 ```code
-2026/10/14 14:34:49 [notice] 19#19: exit
-I20261014 14:34:49.782945   1 main.go:116] Event(v1.ObjectReference{Kind:"Pod", Namespace:"nginx-ingress", Name:"nic-nginx-ingress-controller-66d8c95784-tt9vp", UID:"376fbc0c-c024-4c6d-980e-671df1eb6781", APIVersion:"v1", ResourceVersion:"151449156", FieldPath:""}): type: 'Normal' reason: 'SecretUpdated' the special Secret nginx-ingress/license-token was updated
-I20261014 14:34:49.783176   1 main.go:116] Event(v1.ObjectReference{Kind:"ConfigMap", Namespace:"nginx-ingress", Name:"nic-nginx-ingress", UID:"07fe718f-a7b5-4d5c-aa15-ef2e5c29c7bf", APIVersion:"v1", ResourceVersion:"151449123", FieldPath:""}): type: 'Normal' reason: 'Updated' ConfigMap nginx-ingress/nic-nginx-ingress updated without error
-I20261014 14:34:49.783207   1 main.go:116] Event(v1.ObjectReference{Kind:"ConfigMap", Namespace:"nginx-ingress", Name:"nic-nginx-ingress-mgmt", UID:"8a2cfc46-41d7-44ea-af71-a5ef212562f2", APIVersion:"v1", ResourceVersion:"151449124", FieldPath:""}): type: 'Normal' reason: 'Updated' MGMT ConfigMap nginx-ingress/nic-nginx-ingress-mgmt updated without error
-2026/10/14 14:34:49 [notice] 13#13: signal 17 (SIGCHLD) received from 19
-2026/10/14 14:34:49 [notice] 13#13: worker process 19 exited with code 0
-2026/10/14 14:34:49 [notice] 13#13: signal 29 (SIGIO) received
-2026/10/14 14:34:49 [notice] 13#13: signal 17 (SIGCHLD) received from 18
-2026/10/14 14:34:49 [notice] 13#13: worker process 18 exited with code 0
-2026/10/14 14:34:49 [notice] 13#13: signal 29 (SIGIO) received
+I20261210 10:04:48.672800   1 main.go:117] Event(v1.ObjectReference{Kind:"Pod", Namespace:"nginx-ingress", Name:"nic-nginx-ingress-controller-599b6f97bd-lrd9p", UID:"df74cbc7-16f7-4714-b88d-83e6723a127e", APIVersion:"v1", ResourceVersion:"248389702", FieldPath:""}): type: 'Normal' reason: 'SecretUpdated' the special Secret nginx-ingress/license-token was updated
+I20261210 10:04:48.672869   1 main.go:117] Event(v1.ObjectReference{Kind:"ConfigMap", Namespace:"nginx-ingress", Name:"nic-nginx-ingress", UID:"7ace2e2e-b20a-4ea5-8bcc-ec1817119d54", APIVersion:"v1", ResourceVersion:"248389665", FieldPath:""}): type: 'Normal' reason: 'Updated' ConfigMap nginx-ingress/nic-nginx-ingress updated without error
+I20261210 10:04:48.672879   1 main.go:117] Event(v1.ObjectReference{Kind:"ConfigMap", Namespace:"nginx-ingress", Name:"nic-nginx-ingress-mgmt", UID:"feb7fbec-5172-432e-9f68-7e7284abd59e", APIVersion:"v1", ResourceVersion:"248389664", FieldPath:""}): type: 'Normal' reason: 'Updated' MGMT ConfigMap nginx-ingress/nic-nginx-ingress-mgmt updated without error
+I20261210 10:04:48.672890   1 main.go:117] Event(v1.ObjectReference{Kind:"Ingress", Namespace:"nginx-dapi", Name:"nginx-dapi", UID:"a898aa8f-62a5-483b-899a-4accbf52a009", APIVersion:"networking.k8s.io/v1", ResourceVersion:"248388451", FieldPath:""}): type: 'Normal' reason: 'AddedOrUpdated' Configuration for nginx-dapi/nginx-dapi was added or updated
+2026/12/10 10:04:48 [notice] 14#14: signal 17 (SIGCHLD) received from 20
+2026/12/10 10:04:48 [notice] 14#14: worker process 20 exited with code 0
+2026/12/10 10:04:48 [notice] 14#14: signal 29 (SIGIO) received
+2026/12/10 10:04:48 [notice] 14#14: signal 17 (SIGCHLD) received from 19
+2026/12/10 10:04:48 [notice] 14#14: worker process 19 exited with code 0
+2026/12/10 10:04:48 [notice] 14#14: signal 29 (SIGIO) received
 ```
 
 11. Check Kubernetes service status
@@ -148,12 +148,12 @@ sudo cp <nginx-one-eval.crt> /etc/docker/certs.d/private-registry.nginx.com/clie
 sudo cp <nginx-one-eval.key> /etc/docker/certs.d/private-registry.nginx.com/client.key
 ```
 
-3. Build the F5 WAF for NGINX compiler (`5.16.0` at the time of writing):
+3. Build the F5 WAF for NGINX compiler (`5.16.4` at the time of writing):
 ```code
 docker build -f deployment/Dockerfile --no-cache --platform linux/amd64 \
   --secret id=nginx-crt,src=<nginx-one-eval.crt> \
   --secret id=nginx-key,src=<nginx-one-eval.key> \
-  -t waf-compiler-5.16.0:custom .
+  -t waf-compiler-5.16.4:custom .
 ```
 
 4. The output should be similar to the following
@@ -164,7 +164,7 @@ docker build -f deployment/Dockerfile --no-cache --platform linux/amd64 \
  => exporting to image                                                                                                                                                                                                         0.6s
  => => exporting layers                                                                                                                                                                                                        0.4s
  => => writing image sha256:3f345ec5d1ad3d08cbed5082e209e916cda912dbcd32d24b63cc2f5ef16862cd                                                                                                                                   0.0s
- => => naming to docker.io/library/waf-compiler-5.16.0:custom                                                                                                                                                                  0.1s
+ => => naming to docker.o/library/waf-compiler-5.16.4:custom                                                                                                                                                                  0.1s
 ```
 
 ## Uninstalling
@@ -184,6 +184,6 @@ kubectl delete namespace nginx-ingress
 3. Delete custom resources
 
 ```code
-kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds.yaml
-kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.0/deploy/crds-nap-waf.yaml
+kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds.yaml
+kubectl delete -f https://raw.githubusercontent.com/nginx/kubernetes-ingress/v5.8.2/deploy/crds-nap-waf.yaml
 ```
